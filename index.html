@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panadería Rico Pan de la 73 | Arte en Cada Mordida</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gold: #D4A574;
+            --dark-gold: #B8956A;
+            --warm-brown: #8B4513;
+            --cream: #FDF5E6;
+            --dark: #2C1810;
+            --accent-orange: #E07C24;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--cream);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(44, 24, 16, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 0.5rem 5%;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary-gold);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            color: var(--cream);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(44,24,16,0.8), rgba(139,69,19,0.7)), url('https://kimi-web-img.moonshot.cn/img/media.istockphoto.com/73a3a28fb513644ac709188600f1bdb9dfbd84d7.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--cream);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212,165,116,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--accent-orange);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite;
+            box-shadow: 0 4px 15px rgba(224,124,36,0.4);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--primary-gold);
+            color: var(--dark);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(212,165,116,0.4);
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(212,165,116,0.6);
+            background: var(--dark-gold);
+        }
+
+        /* Floating Elements */
+        .floating-bread {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-bread:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+        .floating-bread:nth-child(2) { top: 60%; right: 10%; animation-delay: 2s; }
+        .floating-bread:nth-child(3) { bottom: 20%; left: 20%; animation-delay: 4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            color: var(--warm-brown);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-gold), var(--accent-orange));
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* Mission Section */
+        .mission {
+            background: linear-gradient(to bottom, var(--cream), #fff);
+            position: relative;
+        }
+
+        .mission-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .mission-text {
+            padding: 2rem;
+        }
+
+        .mission-text h3 {
+            font-size: 2rem;
+            color: var(--warm-brown);
+            margin-bottom: 1.5rem;
+        }
+
+        .mission-text p {
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, var(--primary-gold), var(--accent-orange));
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(212,165,116,0.3);
+            transform: rotate(-2deg);
+            transition: transform 0.3s;
+        }
+
+        .highlight-box:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .highlight-box i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .mission-image {
+            position: relative;
+        }
+
+        .mission-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .mission-image:hover img {
+            transform: scale(1.02);
+        }
+
+        .stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            flex: 1;
+            transition: transform 0.3s;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-orange);
+            display: block;
+        }
+
+        /* Services Section */
+        .services {
+            background: var(--dark);
+            color: var(--cream);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .services::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="%23D4A574" stroke-width="0.5" opacity="0.1"/></svg>');
+            background-size: 100px 100px;
+            opacity: 0.3;
+        }
+
+        .services .section-title {
+            color: var(--primary-gold);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .service-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212,165,116,0.2);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212,165,116,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-gold);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-gold), var(--accent-orange));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: white;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover .service-icon {
+            transform: rotateY(360deg);
+        }
+
+        .service-card h3 {
+            color: var(--primary-gold);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: linear-gradient(to bottom, #fff, var(--cream));
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            cursor: pointer;
+            aspect-ratio: 1;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(44,24,16,0.9), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay h4 {
+            color: var(--primary-gold);
+            font-size: 1.3rem;
+            transform: translateY(20px);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay h4 {
+            transform: translateY(0);
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, var(--warm-brown), var(--dark));
+            color: var(--cream);
+            position: relative;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info h3 {
+            color: var(--primary-gold);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .contact-item:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateX(10px);
+        }
+
+        .contact-item i {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-size: 1.2rem;
+        }
+
+        .whatsapp-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #25D366;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        .whatsapp-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+            background: #128C7E;
+        }
+
+        .map-container {
+            background: white;
+            padding: 1rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+            border-radius: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--cream);
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 3px solid var(--primary-gold);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            background: rgba(212,165,116,0.1);
+            border: 2px solid var(--primary-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-gold);
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-gold);
+            color: var(--dark);
+            transform: translateY(-5px) rotate(360deg);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .mission-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                flex-direction: column;
+            }
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-bread-slice"></i>
+                Rico Pan de la 73
+            </a>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#mision">Misión</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="floating-bread">🥖</div>
+        <div class="floating-bread">🥐</div>
+        <div class="floating-bread">🍞</div>
+        
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-motorcycle"></i>
+                ¡Delivery Gratis en tu Primera Compra!
+            </div>
+            <h1>Panadería Rico Pan de la 73</h1>
+            <p class="hero-subtitle">El arte de la panadería tradicional llega a tu puerta. Frescura, sabor y calidad en cada entrega.</p>
+            <a href="https://wa.me/573025729809?text=¡Hola!%20Vengo%20de%20la%20página%20web%20y%20quiero%20hacer%20un%20pedido%20🥖" target="_blank" class="cta-button">
+                <i class="fab fa-whatsapp"></i> Hacer Pedido por WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission" id="mision">
+        <h2 class="section-title fade-in">Nuestra Misión</h2>
+        <p class="section-subtitle fade-in">Llevando el calor del horno directamente a tu hogar</p>
+        
+        <div class="mission-content fade-in">
+            <div class="mission-text">
+                <h3>Más que pan, una experiencia</h3>
+                <p>En <strong>Panadería Rico Pan de la 73</strong>, hemos revolucionado la forma de disfrutar el pan artesanal. Nuestro principal objetivo es ofrecerte una experiencia completa de panadería sin que tengas que salir de casa.</p>
+                <p>Combinamos la tradición de las recetas ancestrales con la comodidad de la tecnología moderna. Cada pieza que sale de nuestro horno es elaborada con ingredientes seleccionados, amasada con dedicación y horneada en el momento perfecto.</p>
+                
+                <div class="highlight-box">
+                    <i class="fas fa-home"></i>
+                    <h4>Delivery Premium</h4>
+                    <p>Atendemos virtualmente y llevamos tu pedido fresco y caliente directamente a la puerta de tu casa. Calidad garantizada en cada entrega.</p>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="15">0</span>
+                        <span>Años de experiencia</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="50">0</span>
+                        <span>Variedades de pan</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="1000">0</span>
+                        <span>Clientes felices</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mission-image">
+                <img src="https://kimi-web-img.moonshot.cn/img/d1csarkz8obe9u.cloudfront.net/347c0df976be9fcaa2b0c58d40c516879a266519.jpg" alt="Panadería Rico Pan Delivery">
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="servicios">
+        <h2 class="section-title fade-in">Nuestros Servicios</h2>
+        <p class="section-subtitle fade-in" style="color: #ccc;">Soluciones pensadas para tu comodidad</p>
+        
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>Pedidos Online</h3>
+                <p>Realiza tu pedido desde nuestra web o por WhatsApp. Sistema intuitivo y rápido para que tu experiencia sea perfecta.</p>
+            </div>
+            
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <i class="fas fa-shipping-fast"></i>
+                </div>
+                <h3>Delivery Express</h3>
+                <p>Entrega en 30-45 minutos dependiendo de tu zona. Tu pan llega fresco, crujiente y en la temperatura ideal.</p>
+            </div>
+            
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <h3>Pedidos Programados</h3>
+                <p>Programa tus entregas semanales. Nunca te quedes sin pan fresco en tu mesa. Descuentos especiales por suscripción.</p>
+            </div>
+            
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <i class="fas fa-birthday-cake"></i>
+                </div>
+                <h3>Eventos Especiales</h3>
+                <p>Mesas de pan artesanal para tus celebraciones. Desde reuniones familiares hasta eventos corporativos.</p>
+            </div>
+            
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <h3>Cajas de Regalo</h3>
+                <p>Sorprende con una selección gourmet de nuestros mejores productos. Empaque elegante y personalizado.</p>
+            </div>
+            
+            <div class="service-card fade-in">
+                <div class="service-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <h3>Asesoría Gastronómica</h3>
+                <p>Te ayudamos a elegir el pan perfecto para cada ocasión y platillo. Maridajes y recomendaciones personalizadas.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="galeria">
+        <h2 class="section-title fade-in">Galería de Delicias</h2>
+        <p class="section-subtitle fade-in">Un vistazo a nuestras creaciones artesanales</p>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/media.istockphoto.com/73a3a28fb513644ac709188600f1bdb9dfbd84d7.jpg" alt="Pan Artesanal Variado">
+                <div class="gallery-overlay">
+                    <h4>Selección Premium</h4>
+                    <p>Variedades tradicionales</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/thumbs.dreamstime.com/58e161829313fcff314b46b528b5c5cd2454890e.jpg" alt="Croissants y Pasteles">
+                <div class="gallery-overlay">
+                    <h4>Panadería Francesa</h4>
+                    <p>Croissants dorados</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/thumbs.dreamstime.com/1d5b73248062e65176ae71b92c4706c1a8c88ca3.jpg" alt="Pan de Corteza Dorada">
+                <div class="gallery-overlay">
+                    <h4>Pan de Hogaza</h4>
+                    <p>Corteza crujiente</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/c8.alamy.com/7e2f6f123f61e575980c9008da6b9e9b7c00122a.jpg" alt="Baguette Artesanal">
+                <div class="gallery-overlay">
+                    <h4>Baguette Tradicional</h4>
+                    <p>Receta auténtica</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.shutterstock.com/02a6029f508dee67d1b9793e3133d8f89ecc4804.jpg" alt="Pasteles y Dulces">
+                <div class="gallery-overlay">
+                    <h4>Repostería Fina</h4>
+                    <p>Delicias dulces</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/thumbs.dreamstime.com/58e161829313fcff314b46b528b5c5cd2454890e.jpg" alt="Display de Panadería">
+                <div class="gallery-overlay">
+                    <h4>Ambiente Acogedor</h4>
+                    <p>Nuestra tienda física</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contacto">
+        <h2 class="section-title fade-in" style="color: var(--primary-gold);">Contáctanos</h2>
+        <p class="section-subtitle fade-in" style="color: #ccc;">Estamos listos para endulzar tu día</p>
+        
+        <div class="contact-content fade-in">
+            <div class="contact-info">
+                <h3>¡Haz tu pedido ahora!</h3>
+                <p style="margin-bottom: 2rem; opacity: 0.9;">Estamos disponibles todos los días para llevar el mejor pan a tu mesa. Escríbenos directamente:</p>
+                
+                <a href="https://wa.me/573025729809?text=¡Hola!%20Vengo%20de%20la%20página%20web%20y%20quiero%20hacer%20un%20pedido%20🥖" target="_blank" class="contact-item" style="background: #25D366; color: white;">
+                    <i class="fab fa-whatsapp" style="background: white; color: #25D366;"></i>
+                    <div>
+                        <strong>WhatsApp / Teléfono</strong>
+                        <p>302 572 9809 - Click para chatear</p>
+                    </div>
+                </a>
+                
+                <a href="mailto:Panaderiaricopandela73@gmail.com" class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>Correo Electrónico</strong>
+                        <p>Panaderiaricopandela73@gmail.com</p>
+                    </div>
+                </a>
+                
+                <div class="contact-item" style="cursor: default;">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <strong>Horario de Atención</strong>
+                        <p>Lun - Dom: 6:00 AM - 8:00 PM</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item" style="cursor: default;">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>Dirección</strong>
+                        <p>Calle 73 # 45-67, Bogotá, Colombia</p>
+                    </div>
+                </div>
+
+                <a href="https://wa.me/573025729809?text=¡Hola!%20Vengo%20de%20la%20página%20web%20y%20quiero%20hacer%20un%20pedido%20🥖" target="_blank" class="whatsapp-button">
+                    <i class="fab fa-whatsapp"></i> Escribir por WhatsApp Ahora
+                </a>
+
+                <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(212,165,116,0.1); border-radius: 15px; border-left: 4px solid var(--primary-gold);">
+                    <h4 style="color: var(--primary-gold); margin-bottom: 0.5rem;"><i class="fas fa-info-circle"></i> Zona de Cobertura</h4>
+                    <p style="font-size: 0.9rem;">Realizamos entregas en toda la ciudad de Bogotá. Consulta disponibilidad para tu zona específica.</p>
+                </div>
+            </div>
+            
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.1234567890123!2d-74.12345678901234!3d4.123456789012345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNMKwMDcnMjQuNCJOIDc0wrAwNycyNC40Ilc!5e0!3m2!1ses!2sco!4v1234567890123!5m2!1ses!2sco" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/573025729809" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <p style="font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--primary-gold);">
+            <i class="fas fa-bread-slice"></i> Panadería Rico Pan de la 73
+        </p>
+        <p style="opacity: 0.7; font-size: 0.9rem;">
+            © 2024 Todos los derechos reservados | Hecho con <i class="fas fa-heart" style="color: var(--accent-orange);"></i> y mucha harina
+        </p>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Counter animation
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('.stat-number');
+                    counters.forEach(counter => {
+                        const target = parseInt(counter.getAttribute('data-target'));
+                        const increment = target / 50;
+                        let current = 0;
+                        
+                        const updateCounter = () => {
+                            if (current < target) {
+                                current += increment;
+                                counter.textContent = Math.ceil(current);
+                                setTimeout(updateCounter, 30);
+                            } else {
+                                counter.textContent = target + '+';
+                            }
+                        };
+                        
+                        updateCounter();
+                    });
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const statsSection = document.querySelector('.stats');
+        if (statsSection) {
+            counterObserver.observe(statsSection.parentElement);
+        }
+
+        // Mobile menu toggle
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenu.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '100%';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.background = 'rgba(44, 24, 16, 0.98)';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.padding = '2rem';
+            navLinks.style.gap = '1.5rem';
+        });
+    </script>
+</body>
+</html>
